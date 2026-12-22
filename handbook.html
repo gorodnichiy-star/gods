@@ -78,7 +78,7 @@ function gallery(){
       h('h2',{},'Рада богів'),
       h('p',{},'Важливо створити в собі Раду богів: знати, який образ виражений у тобі найяскравіше саме зараз, і вміти розвивати в собі решту.'),
       h('p',{class:'lead'},'Жоден із богів не кращий і не гірший. Одні з них ведуть тебе зараз, інші чекають, коли їм дадуть голос. Рада працює, коли ти чуєш усіх вісьмох і вирішуєш сам, кому зараз передати слово.'),
-      h('a',{class:'btn',href:'index.html'},'Пройти тест «Який ти бог?»'))];
+      h('a',{class:'btn',href:'test.html'},'Пройти тест «Який ти бог?»'))];
   $('app').replaceChildren(...n);scrollTo(0,0)}
 function detail(i){
   const g=G[i],p=G[(i+7)%8],nx=i===8?G[0]:G[(i+1)%8];
@@ -100,7 +100,7 @@ function detail(i){
     h('div',{class:'nav'},
       h('a',{class:'btn alt',href:'#'+p.id},'← '+p.name),
       h('a',{class:'btn alt',href:'#'+nx.id},nx.name+' →'),
-      h('a',{class:'btn',href:'index.html'},'Пройти тест'))];
+      h('a',{class:'btn',href:'test.html'},'Пройти тест'))];
   $('app').replaceChildren(...n);scrollTo(0,0)}
 function route(){
   const k=location.hash.slice(1),i=G.findIndex(g=>g.id===k);
