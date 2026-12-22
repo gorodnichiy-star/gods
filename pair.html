@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:22px/1.5 system-ui,-app
 </style>
 </head>
 <body>
-<style>
+<style>.menu{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.menu a{font-size:17px;font-weight:700;text-decoration:none;color:var(--acc);background:var(--accbg);border:2px solid var(--accbg);border-radius:999px;padding:8px 16px}.menu a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px 60px}
 h1{font-size:34px;line-height:1.2;margin:30px 0 12px}
 h2{font-size:26px;margin:28px 0 8px}
@@ -62,11 +62,11 @@ function picker(list,cur,set){
   return h('div',{class:'grid'},list.map(([id,name])=>h('button',{class:'pick','aria-pressed':String(cur===id),onclick:()=>{set(id);home(true)}},h('img',{src:IMG[id],alt:name}),name)))}
 function home(keep){
   const y=scrollY;
-  const n=[h('h1',{},'Яка ви пара?'),
+  const n=[h('nav',{class:'menu'},h('a',{href:'index.html'},'☰ Меню'),h('a',{href:'test.html'},'Який ти бог?'),h('a',{href:'handbook.html'},'Довідник богів'),h('a',{href:'pair.html',class:'on'},'Яка ви пара?')),h('h1',{},'Яка ви пара?'),
    h('p',{class:'lead'},'Оберіть бога, який найближчий до чоловіка в парі, і богиню, яка найближча до жінки. Сторінка покаже, чим ви доповнюєте одне одного, де можуть виникнути труднощі й що допомагає. Це гра на самопізнання за мотивами книг Джин Шінода Болен, а не вирок стосункам.'),
    h('h2',{},'1. Бог'),
    picker(D.gods,A,v=>A=v),
-   h('p',{class:'note'},'Не знаєте свого бога? ',h('a',{href:'index.html'},'Пройдіть тест «Який ти бог?»')),
+   h('p',{class:'note'},'Не знаєте свого бога? ',h('a',{href:'test.html'},'Пройдіть тест «Який ти бог?»')),
    h('h2',{},'2. Богиня'),
    picker(D.gds,B,v=>B=v),
    h('p',{class:'note'},'Не знаєте свою богиню? ',h('a',{href:'https://gorodnichiy-star.github.io/goddess/'},'Пройдіть тест «Яка ти богиня?»')),
@@ -75,7 +75,7 @@ function home(keep){
 function who(id,j){return D.br[id][j]}
 function result(a,b){
   const p=D.pairs[a+'-'+b];
-  const n=[h('h1',{},NM[a]+' і '+NM[b]),
+  const n=[h('nav',{class:'menu'},h('a',{href:'index.html'},'☰ Меню'),h('a',{href:'test.html'},'Який ти бог?'),h('a',{href:'handbook.html'},'Довідник богів'),h('a',{href:'pair.html',class:'on'},'Яка ви пара?')),h('h1',{},NM[a]+' і '+NM[b]),
    h('div',{class:'duo'},h('img',{src:IMG[a],alt:NM[a]}),h('b',{},'+'),h('img',{src:IMG[b],alt:NM[b]})),
    h('p',{},h('span',{class:'tag'},p.kind))];
   if(p.story)n.push(h('div',{class:'card'},h('div',{class:'lab'},'Їхня історія'),h('p',{},p.story)));

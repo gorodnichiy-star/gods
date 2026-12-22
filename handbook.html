@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Довідник богів</title>
 <meta name="claude:search" content="Ілюстрований довідник восьми грецьких богів-архетипів: Зевс, Посейдон, Аїд, Аполлон, Гермес, Арес, Гефест, Діоніс. Галерея карток, а в кожного бога міф, символи, сильні сторони, тінь і вправи для розвитку. Є розділ про Раду богів і посилання на тест. Світлий дизайн із крупним шрифтом для телефона.">
-<style>
+<style>.menu{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.menu a{font-size:17px;font-weight:700;text-decoration:none;color:var(--acc);background:var(--accbg);border:2px solid var(--accbg);border-radius:999px;padding:8px 16px}.menu a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 :root{--bg:#f7f4f1;--card:#fff;--ink:#27242a;--mute:#645e69;--line:#dcd5d8;--acc:#2f5d7c;--accbg:#e3edf4}
 @media(prefers-color-scheme:dark){:root{--bg:#1a171b;--card:#231f25;--ink:#efeaee;--mute:#a79fa9;--line:#3d363f;--acc:#8fc0de;--accbg:#22333f}}
 *{box-sizing:border-box}
@@ -61,7 +61,7 @@ function sec(title,...body){return h('div',{class:'sec'},h('h3',{},title),...bod
 function list(a){return h('ul',{},a.map(x=>h('li',{},x)))}
 function gallery(){
   document.title='Довідник богів';
-  const n=[h('h1',{},'Довідник богів'),
+  const n=[h('nav',{class:'menu'},h('a',{href:'index.html'},'☰ Меню'),h('a',{href:'test.html'},'Який ти бог?'),h('a',{href:'handbook.html',class:'on'},'Довідник богів'),h('a',{href:'pair.html'},'Яка ви пара?')),h('h1',{},'Довідник богів'),
     h('p',{class:'lead'},'Вісім образів із грецьких міфів, які за ідеєю Джин Шинода Болен живуть у кожному чоловікові, а часом і в жінках. Натисни на бога, щоб прочитати його міф, сильні сторони, тінь і вправи для розвитку.'),
     h('div',{class:'grid'},G.slice(0,8).map(g=>h('a',{class:'gc',href:'#'+g.id},
       h('img',{src:'b-'+g.id+'.jpg',alt:g.name,loading:'lazy'}),
