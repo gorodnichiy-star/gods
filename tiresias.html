@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тиресій у тобі</title>
+<meta name="claude:search" content="Прихований тест на 12 запитань для тих, хто допомагає іншим: психотерапевтів, консультантів, викладачів, батьків. Показує, який голос Тиресія, міфічного сліпого провидця, найсильніший у тобі: внутрішній зір, два боки, вчасне слово чи посох. Запитання йдуть по одному, великим шрифтом, є пауза.">
+<style>
+:root{--bg:#f7f4f1;--card:#fff;--ink:#27242a;--mute:#645e69;--line:#dcd5d8;--acc:#2f5d7c;--accbg:#e3edf4;--warn:#a63d27;--warnbg:#fbece8}
+@media(prefers-color-scheme:dark){:root{--bg:#1a171b;--card:#231f25;--ink:#efeaee;--mute:#a79fa9;--line:#3d363f;--acc:#8fc0de;--accbg:#22333f;--warn:#e58b74;--warnbg:#3a2621}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:22px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+header.on{display:block}
+.top{display:flex;align-items:center;gap:14px;padding:12px 0}
+.bar{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+#cnt{font-size:17px;color:var(--mute);white-space:nowrap}
+h1{font-size:34px;line-height:1.2;margin:30px 0 12px}
+h2{font-size:26px;margin:26px 0 6px}
+p{margin:0 0 16px}
+.lead{color:var(--mute)}
+.q{font-size:28px;line-height:1.35;font-weight:600;margin:26px 0 18px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:22px;line-height:1.4;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:17px 20px;margin:0 0 13px;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}
+.btn{font:inherit;font-size:22px;font-weight:600;padding:16px 26px;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer;margin:0 10px 12px 0}
+@media(prefers-color-scheme:dark){.btn{color:#1a171b}}
+.btn.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.btn.quiet{background:transparent;color:var(--mute);border:0;padding:12px 4px;font-weight:500;font-size:19px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:22px 0 40px}
+.pause{font:inherit;font-size:17px;color:var(--acc);background:transparent;border:2px solid var(--acc);border-radius:10px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.card a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:22px 0}
+.tag{display:inline-block;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);background:var(--accbg);padding:3px 10px;border-radius:7px}
+.name{font-size:44px;font-weight:700;line-height:1.1;color:var(--acc);margin:8px 0 2px}
+.sub{color:var(--mute);margin:0 0 18px}
+.lab{font-weight:700;margin:16px 0 2px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin:14px 0}
+.gal a{text-align:center;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}
+.gal img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin-bottom:4px}
+.pic{display:block;width:100%;max-width:340px;height:auto;margin:14px auto 6px;border-radius:14px;border:1px solid var(--line)}
+.pts{display:inline-block;font-weight:700;font-size:20px;color:var(--acc);background:var(--accbg);padding:4px 12px;border-radius:9px;margin:6px 0 10px}
+.row img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none;border:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:19px}
+.row a{width:112px;flex:none;font-size:19px}
+.row b{width:100px;flex:none;font-weight:600}
+.row .b{flex:1;height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.row .b i{display:block;height:100%;background:var(--acc)}
+.row span{width:62px;white-space:nowrap;text-align:right;color:var(--mute)}
+.note{color:var(--mute);font-size:18px}
+</style>
+<header id="hd"><div class="wrap top"><div class="bar"><i id="fill"></i></div><span id="cnt"></span><button class="pause" id="pz" type="button">Пауза</button></div></header>
+<main class="wrap" id="app"></main>
+<script>
+const D={"G": {"vis": {"n": "Внутрішній зір", "sub": "той, хто чує те, що за словами", "who": "Ти помічаєш те, що люди не кажуть: паузи, тон, невидимий страх за злістю. Тобі властива здатність слухати без поспіху й бачити глибше за слова.", "plus": "Уважність, співчуття, терпіння, вміння витримувати мовчання й дати людині простір.", "shadow": "Ти можеш бачити більше, ніж кажеш, і лишати побачене при собі. Образи чужих історій накопичуються, а тебе самого стає менше.", "grow": "Вчасно називати побачене людині, а наприкінці дня свідомо залишати чужі історії за порогом."}, "bth": {"n": "Два боки", "sub": "той, хто бачить обидва світи", "who": "Ти вмієш тримати разом різні правди: свою й чужу, чоловічу й жіночу, розум і почуття. Ти легко ставиш себе на місце іншого й розумієш обидві сторони конфлікту.", "plus": "Гнучкість, цілісність, емпатія, вміння примирювати протилежності.", "shadow": "Ти можеш розчинятися між чужими світами, не обирати власної позиції й сумніватися, де закінчуються твої почуття й починаються чужі.", "grow": "Формулювати власну позицію вголос і питати себе: «А що тут думаю я?»"}, "tru": {"n": "Вчасне слово", "sub": "той, хто не боїться сказати правду", "who": "Ти чесний і вмієш назвати те, що бачиш. Ти не ховаєшся за ввічливістю, коли людині потрібна ясність, і можеш витримати її опір.", "plus": "Мужність, ясність, чесність, здатність дати людині відчуття реальності.", "shadow": "Ти можеш казати правду раніше, ніж людина готова її чути. Тоді слово б’є, а не лікує, а ти лишаєшся самотнім, як Тиресій перед Едіпом.", "grow": "Питати дозволу на правду й чекати готовності людини, а вчасне слово буде почуте."}, "sta": {"n": "Посох", "sub": "той, хто тримає опору й межі", "who": "Ти стійкий і береш на себе рівно стільки, скільки можеш понести. Ти вмієш відновлюватись, тримати межі й не губитися, коли поруч чужі бурі.", "plus": "Стійкість, самопіклування, надійність, здатність бути опорою без самознищення.", "shadow": "Ти можеш триматися на відстані, ховати власну вразливість і не просити допомоги, а інших це лишає без тепла.", "grow": "Дозволяти собі бути побаченим: говорити про свою втому, просити допомоги, мати власного «Тиресія» (терапію, супервізію)."}}, "Q": [{"q": "До тебе приходить людина зі скаргою на близького. Що ти робиш першим?", "o": [["vis", "Слухаю, що стоїть за словами: з якою болячкою вона насправді прийшла."], ["bth", "Намагаюся уявити, як це виглядає з боку іншої людини."], ["tru", "Чекаю моменту, щоб сказати те, чого вона сама ще не бачить."], ["sta", "Перевіряю, чи є в мене зараз сили слухати й що я відчуваю."]]}, {"q": "Людина говорить із тобою, але видно, що найголовнішого вона не каже. Як ти діятимеш?", "o": [["bth", "Ставлю питання, яке дозволяє їй подивитися на ситуацію з іншого боку."], ["vis", "Мовчу й даю простір, помічаю паузи, тон, тіло."], ["tru", "Прямо називаю те, що помітив, але так, щоб вона могла це прийняти."], ["sta", "Не поспішаю й не тисну: я не відповідаю за її готовність."]]}, {"q": "Ти розумієш, що людина не хоче чути правду про себе.", "o": [["vis", "Спостерігаю, як вона захищається, і шукаю, що саме це захищає."], ["sta", "Нагадую собі, що не мені вирішувати, коли вона готова, й не беру на себе її реакцію."], ["tru", "Кажу правду м’яко, але чітко, навіть якщо це викличе опір."], ["bth", "Підтримую її право на її картину й пропоную ще одну, не відкидаючи першу."]]}, {"q": "Після дня розмов із людьми ти відчуваєш:", "o": [["tru", "Що знаю щось, чого не можу сказати вголос."], ["sta", "Втому й потребу відновитися, і я знаю, як це зробити."], ["vis", "Образи й фрази, які ще довго стоять у мене в голові."], ["bth", "Що побував у кількох чужих світах і трохи змішався."]]}, {"q": "Двоє близьких тобі людей посварилися, і обоє прийшли до тебе.", "o": [["bth", "Розумію обох і не можу стати на чийсь бік."], ["sta", "Чітко кажу, що не буду суддею, і лишаю відповідальність їм."], ["vis", "Помічаю, чого кожен насправді боїться за своєю злістю."], ["tru", "Кажу кожному те, що він не хоче чути, але мусить."]]}, {"q": "Що для тебе означає «бачити»?", "o": [["sta", "Не втрачати себе, поки бачиш чуже."], ["bth", "Бачити одну й ту саму ситуацію очима різних людей."], ["tru", "Мати мужність назвати побачене."], ["vis", "Помічати те, що стоїть за обличчям."]]}, {"q": "Тобі розповідають історію, схожу на твою власну давню рану.", "o": [["bth", "Відчуваю, що можу бачити з двох позицій: як учасник і як спостерігач."], ["vis", "Помічаю відгук у собі й слухаю далі."], ["tru", "Хочу сказати те, що колись хотів почути сам."], ["sta", "Фіксую свою реакцію й відкладаю її вбік, поки не опрацюю окремо."]]}, {"q": "Людина робить вибір, який, як ти бачиш, приведе її до проблем.", "o": [["bth", "Пропоную подивитися з кількох боків і лишаю вибір їй."], ["sta", "Кажу, що бачу, а потім відпускаю результат."], ["tru", "Прямо кажу, що бачу, і пояснюю чому."], ["vis", "Спостерігаю й чекаю, поки вона сама це побачить."]]}, {"q": "Ти помилився в оцінці людини. Що робиш?", "o": [["bth", "Шукаю, як це виглядало з її боку."], ["tru", "Чесно визнаю помилку вголос."], ["sta", "Дозволяю собі помилятися й не картаю себе."], ["vis", "Шукаю, чого я не помітив у ній і в собі."]]}, {"q": "Яка ситуація для тебе найскладніша?", "o": [["sta", "Коли довкола забагато чужих потреб, а я один."], ["vis", "Коли людина закрита й я не бачу, що в ній відбувається."], ["tru", "Коли я знаю правду, а її не готові слухати."], ["bth", "Коли чоловіче й жіноче, розум і почуття в мені чи в ситуації тягнуть у різні боки."]]}, {"q": "Що люди найчастіше кажуть тобі?", "o": [["vis", "«Ти розумієш мене краще, ніж я сам»."], ["tru", "«Ти сказав те, що я не хотів чути, але це допомогло»."], ["bth", "«Ти бачиш обидва боки»."], ["sta", "«Ти завжди спокійний і не втрачаєш себе»."]]}, {"q": "Що тобі найважливіше, щоб не вигоріти?", "o": [["sta", "Чіткі межі й ритуал завершення роботи."], ["vis", "Час у тиші, де я нічого не слухаю й нічого не бачу."], ["tru", "Місце, де можна говорити без стримування: власна терапія, супервізія."], ["bth", "Бути присутнім у власному житті не лише як «помічник»: спорт, мистецтво, дружба."]]}]};
+const KEY='zt-tiresias-v1';
+let S={ans:[],pos:0,screen:'welcome'};
+const $=i=>document.getElementById(i);
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function save(){
+  const x={...S,screen:S.screen==='pause'?'q':S.screen};
+  try{localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}
+  try{window.claude?.hot?.snapshot(()=>x)}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY)}catch(e){}S={ans:[],pos:0,screen:'welcome'};try{window.claude?.hot?.snapshot(()=>S)}catch(e){}}
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  if(tag==='img')e.addEventListener('error',()=>{e.style.display='none'});
+  for(const k in(attrs||{})){
+    if(k==='class')e.className=attrs[k];
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);
+    else e.setAttribute(k,attrs[k])}
+  kids.flat().forEach(c=>{if(c!=null)e.append(c.nodeType?c:document.createTextNode(c))});
+  return e}
+function show(...n){$('app').replaceChildren(...n);scrollTo(0,0)}
+function go(s){S.screen=s;save();render()}
+function render(){
+  $('hd').classList.toggle('on',S.screen==='q');
+  ({welcome,q:question,pause,result})[S.screen]()}
+function welcome(){
+  const started=S.pos>0&&S.screen==='welcome'&&S.ans.length>0;
+  const n=[h('h1',{},'Тиресій у тобі'),
+    h('p',{class:'lead'},'Прихований дев\u2019ятий архетип. Тест для тих, хто допомагає іншим: терапевтів, консультантів, викладачів, батьків і друзів, до яких приходять поговорити.'),
+    h('img',{class:'pic',src:'b-tei.jpg',alt:'Тиресій',style:'max-width:360px'}),
+    h('div',{class:'card'},
+      h('span',{class:'tag'},'Хто такий Тиресій'),
+      h('p',{style:'margin-top:12px'},'Тиресій сліпий віщун із міфів про Фіви. За переказом, він пожив і чоловіком, і жінкою, тому єдиний міг відповісти, хто з двох відчуває більше. Гера осліпила його за відповідь, а Зевс дав йому дар бачити внутрішнім зором. У підземному царстві лише він зберіг розум, і саме до нього йшов за порадою Одіссей.'),
+      h('p',{},'Це образ того, хто допомагає: він бачить обидва світи, чує за словами, каже правду, коли її готові почути, і платить за це самотністю. Тест покаже, який із чотирьох його голосів звучить у тобі найсильніше.')),
+    h('p',{class:'lead'},'Запитань 12. Обирай варіант, який найближчий до тебе в ролі того, хто допомагає. Можна зробити паузу й повернутися пізніше: відповіді зберігаються лише на цьому пристрої.')];
+  if(started){
+    n.push(h('button',{class:'btn',onclick:()=>go('q')},'Продовжити (запитання '+(S.pos+1)+' з '+D.Q.length+')'));
+    n.push(h('button',{class:'btn alt',onclick:()=>{wipe();render()}},'Почати спочатку'));
+  }else n.push(h('button',{class:'btn',onclick:()=>go('q')},'Почати'));
+  n.push(h('p',{style:'margin-top:20px'},h('a',{href:'handbook.html#tei'},'← Назад до Тиресія у довіднику')));
+  show(...n)}
+function question(){
+  if(S.pos>=D.Q.length)S.pos=D.Q.length-1;
+  const q=D.Q[S.pos];
+  $('cnt').textContent=(S.pos+1)+' / '+D.Q.length;$('fill').style.width=(100*(S.pos+1)/D.Q.length)+'%';
+  const n=[h('div',{class:'q'},q.q)];
+  q.o.forEach(([k,t])=>n.push(h('button',{class:'opt'+(S.ans[S.pos]===k?' sel':''),onclick:ev=>{
+    S.ans[S.pos]=k;ev.currentTarget.classList.add('sel');save();
+    const last=S.pos>=D.Q.length-1;
+    setTimeout(()=>{if(last)go('result');else{S.pos++;save();render()}},220)}},t)));
+  n.push(h('div',{class:'nav'},
+    S.pos>0?h('button',{class:'btn alt',onclick:()=>{S.pos--;save();render()}},'Назад'):null,
+    S.ans[S.pos]!==undefined&&S.pos<D.Q.length-1?h('button',{class:'btn quiet',onclick:()=>{S.pos++;save();render()}},'Далі'):null));
+  show(...n)}
+function pause(){
+  $('hd').classList.remove('on');
+  show(h('h1',{},'Пауза'),
+    h('p',{},'Відповіді збережено на цьому пристрої. Відпочинь, а коли захочеш, повернися.'),
+    h('p',{class:'lead'},'Щоб продовжити, відкрий цю сторінку знову й натисни «Продовжити». Користуйся тим самим пристроєм і браузером.'),
+    h('button',{class:'btn',onclick:()=>go('q')},'Продовжити зараз'),
+    h('button',{class:'btn quiet',onclick:()=>{wipe();render()}},'Видалити відповіді й почати спочатку'))}
+function scores(){
+  const c={};Object.keys(D.G).forEach(k=>c[k]=0);
+  S.ans.forEach(k=>{if(k in c)c[k]++});
+  return Object.entries(c).sort((a,b)=>b[1]-a[1]||Object.keys(D.G).indexOf(a[0])-Object.keys(D.G).indexOf(b[0]))}
+function card(k,tagText){
+  const g=D.G[k],pts=scores().find(x=>x[0]===k)[1];
+  return h('div',{class:'card'},
+    h('span',{class:'tag'},tagText),
+    h('div',{class:'name'},g.n),h('p',{class:'sub'},g.sub),
+    h('div',{class:'pts'},'Балів: '+pts+' з '+D.Q.length),
+    h('p',{},g.who),
+    h('div',{class:'lab'},'Сильні сторони'),h('p',{},g.plus),
+    h('div',{class:'lab'},'Тіньова сторона'),h('p',{},g.shadow),
+    h('div',{class:'lab'},'Куди рости'),h('p',{},g.grow))}
+function result(){
+  const sc=scores(),top=sc[0][1];
+  const lead=sc.filter(x=>x[1]===top).slice(0,2);
+  const n=[h('h1',{},lead.length>1?'Твої голоси Тиресія':'Твій голос Тиресія')];
+  n.push(h('img',{class:'pic',src:'b-tei.jpg',alt:'Тиресій',style:'max-width:300px'}));
+  lead.forEach(([k])=>n.push(card(k,'Найсильніший')));
+  if(lead.length===1){const s2=sc[1];if(s2[1]>0)n.push(card(s2[0],'Другий за силою'))}
+  n.push(h('h2',{},'Усі чотири голоси'));
+  n.push(h('p',{class:'note'},'Тиресій у кожного, хто допомагає, складається з усіх чотирьох. Одні голоси звучать гучніше, інші потребують тренування.'));
+  const max=Math.max(1,top);
+  sc.forEach(([k,v])=>n.push(h('div',{class:'row'},h('a',{style:'font-weight:700;width:150px'},D.G[k].n),h('div',{class:'b'},h('i',{style:'width:'+(100*v/max)+'%'})),h('span',{},v+' з '+D.Q.length))));
+  const quiet=sc.slice().reverse().filter(x=>x[1]===sc[sc.length-1][1]).slice(0,2).map(x=>D.G[x[0]].n);
+  n.push(h('div',{class:'card'},
+    h('span',{class:'tag'},'Для роботи над собою'),
+    h('div',{class:'name',style:'font-size:30px'},'Найтихіший голос'),
+    h('p',{style:'margin-top:12px'},'Тихіше за інших '+(quiet.length>1?'звучать ':'звучить ')+quiet.join(' і ')+'. Саме йому варто приділити увагу: це ресурс, який ти ще не повністю використовуєш у роботі й у житті.'),
+    h('p',{},'Тиресій платить за дар бачити: він осліп, лишився без довіри і розумів чужу долю краще за власну. Тому найкращий догляд за собою для того, хто допомагає, це власна терапія, супервізія й місце, де побачать тебе.')));
+  n.push(h('p',{class:'note',style:'margin-top:20px'},'Це легкий тест для самопізнання, а не діагноз і не професійна оцінка.'));
+  const msg=h('span',{class:'note'});
+  n.push(h('div',{class:'nav'},
+    h('button',{class:'btn',onclick:async()=>{
+      const t='Тиресій у мені: '+lead.map(x=>D.G[x[0]].n).join(' і ')+'. '+sc.map(x=>D.G[x[0]].n+' '+x[1]).join(', ');
+      try{await navigator.clipboard.writeText(t);msg.textContent='Скопійовано.'}catch(e){msg.textContent=t}}},'Скопіювати результат'),
+    h('button',{class:'btn alt',onclick:()=>{wipe();render()}},'Пройти знову'),msg));
+  n.push(h('p',{},h('a',{href:'handbook.html#tei'},'← Назад до Тиресія у довіднику')));
+  show(...n)}
+$('pz').addEventListener('click',()=>{S.screen='pause';save();render()});
+function start(d){
+  const s=(d&&d.ans)?d:load();
+  if(s&&Array.isArray(s.ans)){S={ans:s.ans,pos:s.pos||0,screen:s.screen==='result'?'result':'welcome'}}
+  render()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+</script>
+</body>
+</html>
